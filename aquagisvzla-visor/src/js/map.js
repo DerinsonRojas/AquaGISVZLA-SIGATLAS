@@ -1,10 +1,9 @@
 import { obtenerPozos } from "../../js/api.js";
 import { filtrarPorAuditoria } from "./auditoria.js";
 import { actualizarContadorPozos } from "./sidebar.js";
-
 import { obtenerEstadosIGVSB } from "../../js/api.js";
-let capaEstadosIGVSB = null;
 
+let capaEstadosIGVSB = null;
 let map = null;
 let geojsonOriginal = null;
 let capaPozos = null;
