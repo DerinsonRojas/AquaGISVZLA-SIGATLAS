@@ -1,4 +1,9 @@
-import { inicializarMapa, cargarPozosEnMapa, establecerModoFiltro } from "./map.js";
+import {
+  inicializarMapa,
+  cargarPozosEnMapa,
+  establecerModoFiltro,
+  alternarCapaIGVSB
+} from "./map.js";
 import { inicializarSidebar } from "./sidebar.js";
 
 async function cargarComponente(ruta, selectorDestino, modo = "append") {
@@ -19,21 +24,33 @@ async function cargarComponente(ruta, selectorDestino, modo = "append") {
   }
 }
 
+function configurarToggleEstadosIGVSB() {
+  const toggleEstados = document.getElementById("toggle-capa-estados");
+  if (!toggleEstados) return;
+
+  toggleEstados.addEventListener("change", async (e) => {
+    try {
+      await alternarCapaIGVSB(e.target.checked);
+    } catch (error) {
+      console.error("Error al alternar capa IGVSB:", error);
+      e.target.checked = false;
+    }
+  });
+}
+
 async function iniciarAplicacion() {
   try {
-    // 1. Montar componentes de interfaz en el DOM
     await cargarComponente("./src/components/header.html", "body", "append");
     await cargarComponente("./src/components/visor-info.html", "body", "append");
     await cargarComponente("./src/components/sidebar.html", "body", "append");
     await cargarComponente("./src/components/auditoria-panel.html", "#contenedor-auditoria-panel", "replace");
 
-    // 2. Inicializar mapa y controles ya presentes en el DOM
     inicializarMapa();
     inicializarSidebar((nuevoModo) => {
       establecerModoFiltro(nuevoModo);
     }, "UTILES");
+    configurarToggleEstadosIGVSB();
 
-    // 3. Cargar datos desde la API
     await cargarPozosEnMapa();
   } catch (error) {
     console.error("Error iniciando AquaGIS Venezuela:", error);
@@ -41,18 +58,3 @@ async function iniciarAplicacion() {
 }
 
 iniciarAplicacion();
-
-import { toggleCapaIGVSB } from "./map.js";
-
-const toggleEstados = document.getElementById("toggle-estados-igvsb"); // ajusta al ID real de tu HTML
-
-if (toggleEstados) {
-    toggleEstados.addEventListener("change", async (e) => {
-        try {
-            await toggleCapaIGVSB(map, e.target.checked);
-        } catch (error) {
-            console.error(error);
-            e.target.checked = false;
-        }
-    });
-}

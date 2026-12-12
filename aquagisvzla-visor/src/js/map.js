@@ -105,9 +105,9 @@ export async function cargarPozosEnMapa() {
 
 
 
+export async function alternarCapaIGVSB(visible) {
+    if (!map) return;
 
-
-export async function toggleCapaIGVSB(map, visible) {
     if (!visible) {
         if (capaEstadosIGVSB && map.hasLayer(capaEstadosIGVSB)) {
             map.removeLayer(capaEstadosIGVSB);

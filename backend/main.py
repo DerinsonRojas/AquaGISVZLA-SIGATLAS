@@ -33,7 +33,6 @@ def get_pozos():
     data = obtener_pozos()
     return pozos_to_geojson(data)
 
-import json
 
 
 @app.get("/estados")
