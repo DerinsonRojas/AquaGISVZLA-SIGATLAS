@@ -5,3 +5,11 @@ export async function obtenerPozos() {
     }
     return await response.json();
 }
+
+export async function obtenerEstadosIGVSB() {
+    const response = await fetch("https://aquagisvzla-sigatlas-jo7l.onrender.com/estados");
+    if (!response.ok) {
+        throw new Error(`Error al cargar la capa de estados IGVSB (${response.status})`);
+    }
+    return await response.json();
+}

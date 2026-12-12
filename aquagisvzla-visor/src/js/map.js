@@ -99,3 +99,41 @@ export async function cargarPozosEnMapa() {
     console.error("Error cargando pozos:", error);
   }
 }
+
+import { obtenerEstadosIGVSB } from "../../js/api.js";
+
+let capaEstadosIGVSB = null;
+
+export async function toggleCapaIGVSB(map, visible) {
+    if (!visible) {
+        if (capaEstadosIGVSB && map.hasLayer(capaEstadosIGVSB)) {
+            map.removeLayer(capaEstadosIGVSB);
+        }
+        return;
+    }
+
+    if (capaEstadosIGVSB) {
+        capaEstadosIGVSB.addTo(map);
+        capaEstadosIGVSB.bringToBack();
+        return;
+    }
+
+    const geojson = await obtenerEstadosIGVSB();
+    capaEstadosIGVSB = L.geoJSON(geojson, {
+        style: {
+            color: "#1e3a8a",
+            weight: 1.5,
+            opacity: 0.85,
+            fillColor: "#3b82f6",
+            fillOpacity: 0.08
+        },
+        onEachFeature: (feature, layer) => {
+            const props = feature.properties || {};
+            if (props.entidad) {
+                layer.bindTooltip(props.entidad, { sticky: true });
+            }
+        }
+    }).addTo(map);
+
+    capaEstadosIGVSB.bringToBack();
+}
