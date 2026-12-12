@@ -2,6 +2,9 @@ import { obtenerPozos } from "../../js/api.js";
 import { filtrarPorAuditoria } from "./auditoria.js";
 import { actualizarContadorPozos } from "./sidebar.js";
 
+import { obtenerEstadosIGVSB } from "../../js/api.js";
+let capaEstadosIGVSB = null;
+
 let map = null;
 let geojsonOriginal = null;
 let capaPozos = null;
@@ -100,9 +103,9 @@ export async function cargarPozosEnMapa() {
   }
 }
 
-import { obtenerEstadosIGVSB } from "../../js/api.js";
 
-let capaEstadosIGVSB = null;
+
+
 
 export async function toggleCapaIGVSB(map, visible) {
     if (!visible) {
@@ -129,9 +132,25 @@ export async function toggleCapaIGVSB(map, visible) {
         },
         onEachFeature: (feature, layer) => {
             const props = feature.properties || {};
-            if (props.entidad) {
-                layer.bindTooltip(props.entidad, { sticky: true });
+            const esLimite = !props.entidad && !props.estado_pozos;
+
+            if (esLimite) {
+                layer.setStyle({
+                    color: "#b45309",
+                    weight: 1,
+                    dashArray: "4 4",
+                    fillColor: "#f59e0b",
+                    fillOpacity: 0.12
+                });
             }
+
+            const etiqueta =
+                props.entidad ||
+                props.estado_pozos ||
+                props.ent_fdral ||
+                "Zona limítrofe / sin entidad";
+
+            layer.bindTooltip(etiqueta, { sticky: true });
         }
     }).addTo(map);
 

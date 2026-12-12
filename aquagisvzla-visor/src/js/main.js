@@ -41,3 +41,18 @@ async function iniciarAplicacion() {
 }
 
 iniciarAplicacion();
+
+import { toggleCapaIGVSB } from "./map.js";
+
+const toggleEstados = document.getElementById("toggle-estados-igvsb"); // ajusta al ID real de tu HTML
+
+if (toggleEstados) {
+    toggleEstados.addEventListener("change", async (e) => {
+        try {
+            await toggleCapaIGVSB(map, e.target.checked);
+        } catch (error) {
+            console.error(error);
+            e.target.checked = false;
+        }
+    });
+}
