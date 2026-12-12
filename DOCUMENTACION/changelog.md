@@ -2,8 +2,10 @@
 
 Este documento registra los cambios más importantes del proyecto AquaGISVZLA por versión, siguiendo buenas prácticas de control de versiones y documentación técnica.
 
-## v2.2 - 2025-11-28 [Sin publicar]
-
+## v2.2 - 2025-12-12 
+### Cambiado
+- **Arquitectura modular del visor web (`aquagisvzla-visor`):** se redujo `index.html` a la estructura base del mapa y punto de entrada del script principal, separando los elementos de interfaz en fragmentos HTML independientes (`src/components/header.html`, `src/components/visor-info.html`, `src/components/sidebar.html`, `src/components/auditoria-panel.html`) montados dinámicamente mediante `fetch`.
+- **Separación de responsabilidades en JavaScript (`src/js/`):** se dividió la lógica del visor en módulos dedicados (`main.js` para orquestación e inicialización, `map.js` para el mapa Leaflet y capas de pozos, `sidebar.js` para controles laterales, contador y panel informativo del visor, y `auditoria.js` para el filtrado y panel de auditoría espacial), retirando los scripts monolíticos anteriores (`js/filtros.js`, `js/infoVisor.js`, `js/map.js`).
 ### Seguridad
 
 - Activado Row-Level Security (RLS) en las tablas de la aplicación.
