@@ -268,3 +268,8 @@
         max-width: none;
     }
 }
+
+.leaflet-interactive:focus,
+.leaflet-interactive:focus-visible {
+  outline: none;
+}
