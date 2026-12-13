@@ -7,3 +7,4 @@
 *.dump
 dumps/*.dump
 venv/
+__pycache__/
