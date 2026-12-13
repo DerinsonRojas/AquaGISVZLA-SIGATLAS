@@ -1,7 +1,18 @@
 # 📜 CHANGELOG — AquaGISVZLA
 
 Este documento registra los cambios más importantes del proyecto AquaGISVZLA por versión, siguiendo buenas prácticas de control de versiones y documentación técnica.
+## v2.3.0- 2026-12-13
 
+### Added
+- Integración de la capa **División Político-Territorial (IGVSB)** en el visor para auditoría espacial de pozos, respaldada por el endpoint `/estados` con geometrías simplificadas y trazo discontinuo en zonas limítrofes o sin entidad asignada.
+- Enlace discreto a la fuente oficial del **IGVSB** (`https://igvsb.gob.ve/servicio/7`) junto al control de la capa.
+
+### Changed
+- Configuración temporal de despliegue en Render y GitHub Pages desde la rama `feature/mapa-estados` para validación integral en entorno local y web.
+
+### Fixed
+- Limpieza de código y depuración de `main.py` y `api.js` (eliminación de importaciones duplicadas y ajuste de rutas).
+- Eliminación del contorno de enfoque (`outline`) al seleccionar vectores interactivos en el mapa.
 ## v2.2 - 2025-12-12 
 ### Cambiado
 - **Arquitectura modular del visor web (`aquagisvzla-visor`):** se redujo `index.html` a la estructura base del mapa y punto de entrada del script principal, separando los elementos de interfaz en fragmentos HTML independientes (`src/components/header.html`, `src/components/visor-info.html`, `src/components/sidebar.html`, `src/components/auditoria-panel.html`) montados dinámicamente mediante `fetch`.

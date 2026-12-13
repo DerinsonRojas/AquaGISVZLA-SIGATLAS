@@ -1,7 +1,9 @@
 import { obtenerPozos } from "../../js/api.js";
 import { filtrarPorAuditoria } from "./auditoria.js";
 import { actualizarContadorPozos } from "./sidebar.js";
+import { obtenerEstadosIGVSB } from "../../js/api.js";
 
+let capaEstadosIGVSB = null;
 let map = null;
 let geojsonOriginal = null;
 let capaPozos = null;
@@ -98,4 +100,58 @@ export async function cargarPozosEnMapa() {
   } catch (error) {
     console.error("Error cargando pozos:", error);
   }
+}
+
+
+
+export async function alternarCapaIGVSB(visible) {
+    if (!map) return;
+
+    if (!visible) {
+        if (capaEstadosIGVSB && map.hasLayer(capaEstadosIGVSB)) {
+            map.removeLayer(capaEstadosIGVSB);
+        }
+        return;
+    }
+
+    if (capaEstadosIGVSB) {
+        capaEstadosIGVSB.addTo(map);
+        capaEstadosIGVSB.bringToBack();
+        return;
+    }
+
+    const geojson = await obtenerEstadosIGVSB();
+    capaEstadosIGVSB = L.geoJSON(geojson, {
+        style: {
+            color: "#1e3a8a",
+            weight: 1.5,
+            opacity: 0.85,
+            fillColor: "#3b82f6",
+            fillOpacity: 0.08
+        },
+        onEachFeature: (feature, layer) => {
+            const props = feature.properties || {};
+            const esLimite = !props.entidad && !props.estado_pozos;
+
+            if (esLimite) {
+                layer.setStyle({
+                    color: "#b45309",
+                    weight: 1,
+                    dashArray: "4 4",
+                    fillColor: "#f59e0b",
+                    fillOpacity: 0.12
+                });
+            }
+
+            const etiqueta =
+                props.entidad ||
+                props.estado_pozos ||
+                props.ent_fdral ||
+                "Zona limítrofe / sin entidad";
+
+            layer.bindTooltip(etiqueta, { sticky: true });
+        }
+    }).addTo(map);
+
+    capaEstadosIGVSB.bringToBack();
 }

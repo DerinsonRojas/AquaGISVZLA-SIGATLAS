@@ -268,3 +268,10 @@
         max-width: none;
     }
 }
+
+.leaflet-interactive,
+.leaflet-interactive:focus,
+.leaflet-interactive:focus-visible {
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
